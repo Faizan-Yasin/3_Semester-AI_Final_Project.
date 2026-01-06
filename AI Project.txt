@@ -1,0 +1,133 @@
+employees = [
+    {"ID": "4207", "Name": "Ahmed", "Age": "25", "Salary": "50000"},
+    {"ID": "4214", "Name": "Faizan", "Age": "18", "Salary": "45000"},
+    {"ID": "4169", "Name": "Abdullah", "Age": "28", "Salary": "60000"},
+    {"ID": "4164", "Name": "Ali", "Age": "27", "Salary": "30000"}
+]
+def add_employee():
+    print("\n--- Add Employee ---")
+    emp_id = input("Enter Employee ID: ")
+    for emp in employees:
+        if emp['ID'] == emp_id:
+            print("Error: Employee with this ID already exists!\n")
+            return
+    name = input("Enter Employee Name: ")
+    age = input("Enter Employee Age: ")
+    salary = input("Enter Employee Salary: ")
+    employee = {
+        "ID": emp_id,
+        "Name": name,
+        "Age": age,
+        "Salary": salary
+    }
+    employees.append(employee)
+    print("Employee added successfully!\n")
+
+def view_employees():
+    print("\n--- Employee List ---")
+    if not employees:
+        print("No employees found.\n")
+        return
+    for emp in employees:
+        print(f"ID: {emp['ID']}, Name: {emp['Name']}, Age: {emp['Age']}, Salary: {emp['Salary']}")
+    print()
+
+def search_employee():
+    print("\n--- Search Employee ---")
+    emp_id = input("Enter Employee ID to search: ")
+    for emp in employees:
+        if emp['ID'] == emp_id:
+            print(f"ID: {emp['ID']}, Name: {emp['Name']}, Age: {emp['Age']}, Salary: {emp['Salary']}\n")
+            return
+    print("Employee not found.\n")
+
+def delete_employee():
+    print("\n--- Delete Employee ---")
+    emp_id = input("Enter Employee ID to delete: ")
+    for emp in employees:
+        if emp['ID'] == emp_id:
+            employees.remove(emp)
+            print("Employee deleted successfully!\n")
+            return
+    print("Employee not found.\n")
+
+def update_employee():
+    print("\n--- Update Employee ---")
+    emp_id = input("Enter Employee ID to update: ")
+    for emp in employees:
+        if emp['ID'] == emp_id:
+            new_name = input(f"Enter new Name of ({emp['Name']}): ")
+            new_age = input(f"Enter new Age of ({emp['Age']}): ")
+            new_salary = input(f"Enter new Salary of ({emp['Salary']}): ")
+            if new_name:
+                emp['Name'] = new_name
+            if new_age:
+                emp['Age'] = new_age
+            if new_salary:
+                emp['Salary'] = new_salary
+            print("Employee updated successfully!\n")
+            return
+    print("Employee not found.\n")
+
+def highest_salary_employee():
+    print("\n--- Employee With Highest Salary ---")
+    if not employees:
+        print("No employees found.\n")
+        return
+    highest = employees[0]
+    for emp in employees:
+        if int(emp['Salary']) > int(highest['Salary']):
+            highest = emp
+
+    print(f"ID: {highest['ID']}, Name: {highest['Name']}, Age: {highest['Age']}, Salary: {highest['Salary']}\n")
+
+def lowest_salary_employee():
+    print("\n--- Employee With Lowest Salary ---")
+    if not employees:
+        print("No employees found.\n")
+        return
+
+    lowest = employees[0]
+
+    for emp in employees:
+        if int(emp['Salary']) < int(lowest['Salary']):
+            lowest = emp
+
+    print(f"ID: {lowest['ID']}, Name: {lowest['Name']}, Age: {lowest['Age']}, Salary: {lowest['Salary']}\n")
+
+
+def main():
+    while True:
+        print("===== Employee Management System =====")
+        print("1. Add Employee")
+        print("2. View All Employees")
+        print("3. Search Employee")
+        print("4. Delete Employee")
+        print("5. Update Employee")
+        print("6. Employee With Highest Salary")
+        print("7. Employee With Lowest Salary")
+        print("8. Exit")
+
+        choice = input("Enter your choice: ")
+
+        if choice == '1':
+            add_employee()
+        elif choice == '2':
+            view_employees()
+        elif choice == '3':
+            search_employee()
+        elif choice == '4':
+            delete_employee()
+        elif choice == '5':
+            update_employee()
+        elif choice == '6':
+            highest_salary_employee()
+        elif choice == '7':
+            lowest_salary_employee()
+        elif choice == '8':
+            print("Exiting program...")
+            break
+        else:
+            print("Invalid choice, please try again!\n")
+
+main()
